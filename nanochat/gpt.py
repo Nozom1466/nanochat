@@ -40,8 +40,9 @@ class GPTConfig:
 
 
 def norm(x):
-    # Purely functional rmsnorm with no learnable params
-    return F.rms_norm(x, (x.size(-1),))
+    # TODO: implement this
+    # See _plan/stage03_mlp_norm.md
+    raise NotImplementedError
 
 
 def has_ve(layer_idx, n_layer):
@@ -120,27 +121,26 @@ class CausalSelfAttention(nn.Module):
 
 class MLP(nn.Module):
     def __init__(self, config):
-        super().__init__()
-        self.c_fc = nn.Linear(config.n_embd, 4 * config.n_embd, bias=False)
-        self.c_proj = nn.Linear(4 * config.n_embd, config.n_embd, bias=False)
+        # TODO: implement this
+        # See _plan/stage03_mlp_norm.md
+        raise NotImplementedError
 
     def forward(self, x):
-        x = self.c_fc(x)
-        x = F.relu(x).square()
-        x = self.c_proj(x)
-        return x
+        # TODO: implement this
+        # See _plan/stage03_mlp_norm.md
+        raise NotImplementedError
 
 
 class Block(nn.Module):
     def __init__(self, config, layer_idx):
-        super().__init__()
-        self.attn = CausalSelfAttention(config, layer_idx)
-        self.mlp = MLP(config)
+        # TODO: implement this
+        # See _plan/stage03_mlp_norm.md
+        raise NotImplementedError
 
     def forward(self, x, ve, cos_sin, window_size, kv_cache):
-        x = x + self.attn(norm(x), ve, cos_sin, window_size, kv_cache)
-        x = x + self.mlp(norm(x))
-        return x
+        # TODO: implement this
+        # See _plan/stage03_mlp_norm.md
+        raise NotImplementedError
 
 
 class GPT(nn.Module):
